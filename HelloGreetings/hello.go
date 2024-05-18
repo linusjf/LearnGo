@@ -13,6 +13,18 @@ func main() {
   log.SetPrefix("greetings: ")
   log.SetFlags(0)
 
+  // A slice of names.
+  names := []string{"Gladys", "Samantha", "Darrin"}
+
+  // Request greeting messages for the names.
+  messages, er := greetings.Hellos(names)
+
+  if er != nil {
+    log.Fatal(er)
+  }
+  // If no error was returned, print the returned map of
+  // messages to the console.
+  fmt.Println(messages)
   // If no error was returned, print the returned message
   // to the console.
   // Get a greeting message and print it.
