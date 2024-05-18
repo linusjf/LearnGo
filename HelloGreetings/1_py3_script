@@ -1,0 +1,2 @@
+2024-05-18 05:30:32,317 [INFO @ script_host.py:setup:69] 17214 - install import hook/path
+2024-05-18 05:30:32,317 [INFO @ script_host.py:setup:74] 17214 - redirect sys.stdout and sys.stderr
