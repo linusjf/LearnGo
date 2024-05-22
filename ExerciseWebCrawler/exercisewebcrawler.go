@@ -2,7 +2,9 @@ package main
 
 import (
   "fmt"
+  "math/rand"
   "sync"
+  "time"
 )
 
 type SafeCounter struct {
@@ -78,6 +80,9 @@ type fakeResult struct {
 }
 
 func (f fakeFetcher) Fetch(url string) (string, []string, error) {
+  rand.Seed(time.Now().UnixNano())
+  n := rand.Intn(500) // n will be between 0 and 500
+  time.Sleep(time.Duration(n) * time.Millisecond)
   if res, ok := f[url]; ok {
     return res.body, res.urls, nil
   }
