@@ -2,7 +2,13 @@ package main
 
 import (
   "fmt"
+  "sync"
 )
+
+type SafeCounter struct {
+  v   map[string]bool
+  mux sync.Mutex
+}
 
 type Fetcher interface {
   // Fetch returns the body of URL and
@@ -10,29 +16,57 @@ type Fetcher interface {
   Fetch(url string) (body string, urls []string, err error)
 }
 
+var cnt SafeCounter = SafeCounter{v: make(map[string]bool)}
+
+func (cnt *SafeCounter) urlAlreadyDownloaded(url string, exit chan bool) bool {
+  cnt.mux.Lock()
+  _, ok := cnt.v[url]
+  if ok == false {
+    cnt.v[url] = true
+    cnt.mux.Unlock()
+    return false
+  } else {
+    exit <- true
+    cnt.mux.Unlock()
+    return true
+  }
+}
+
 // Crawl uses fetcher to recursively crawl
 // pages starting with url, to a maximum of depth.
-func Crawl(url string, depth int, fetcher Fetcher) {
-  // TODO: Fetch URLs in parallel.
-  // TODO: Don't fetch the same URL twice.
-  // This implementation doesn't do either:
+func Crawl(url string, depth int, fetcher Fetcher, exit chan bool) {
   if depth <= 0 {
+    exit <- true
+    return
+  }
+
+  if cnt.urlAlreadyDownloaded(url, exit) {
     return
   }
   body, urls, err := fetcher.Fetch(url)
   if err != nil {
     fmt.Println(err)
+    exit <- true
     return
   }
   fmt.Printf("found: %s %q\n", url, body)
+
+  e := make(chan bool)
   for _, u := range urls {
-    Crawl(u, depth-1, fetcher)
+    go Crawl(u, depth-1, fetcher, e)
   }
-  return
+
+  // wait for all child gorountines to exit
+  for i := 0; i < len(urls); i++ {
+    <-e
+  }
+  exit <- true
 }
 
 func main() {
-  Crawl("https://golang.org/", 4, fetcher)
+  exit := make(chan bool)
+  go Crawl("https://golang.org/", 4, fetcher, exit)
+  <-exit
 }
 
 // fakeFetcher is Fetcher that returns canned results.
