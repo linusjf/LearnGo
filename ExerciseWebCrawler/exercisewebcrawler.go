@@ -54,6 +54,7 @@ func Crawl(url string, depth int, fetcher Fetcher, exit chan bool) {
   fmt.Printf("found: %s %q\n", url, body)
 
   e := make(chan bool)
+  defer close(e)
   for _, u := range urls {
     go Crawl(u, depth-1, fetcher, e)
   }
@@ -67,6 +68,7 @@ func Crawl(url string, depth int, fetcher Fetcher, exit chan bool) {
 
 func main() {
   exit := make(chan bool)
+  defer close(exit)
   go Crawl("https://golang.org/", 4, fetcher, exit)
   <-exit
 }
