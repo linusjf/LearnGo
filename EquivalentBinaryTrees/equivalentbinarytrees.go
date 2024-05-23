@@ -7,19 +7,15 @@ import "fmt"
 // from the tree to the channel ch.
 
 func Walk(t *tree.Tree, ch chan int) {
-  if t == nil {
-    return
-  }
   defer close(ch)
   var Walker func(t *tree.Tree)
   Walker = func(t *tree.Tree) {
-    if t.Left != nil {
-      Walker(t.Left)
+    if t == nil {
+      return
     }
+    Walker(t.Left)
     ch <- t.Value
-    if t.Right != nil {
-      Walker(t.Right)
-    }
+    Walker(t.Right)
   }
   Walker(t)
 }
@@ -27,9 +23,6 @@ func Walk(t *tree.Tree, ch chan int) {
 // Same determines whether the trees
 // t1 and t2 contain the same values.
 func Same(t1, t2 *tree.Tree) bool {
-  if t1 == nil && t2 == nil {
-    return true
-  }
   ch1, ch2 := make(chan int), make(chan int)
 
   go Walk(t1, ch1)
