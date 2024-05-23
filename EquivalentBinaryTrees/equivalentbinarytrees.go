@@ -28,6 +28,10 @@ func Same(t1, t2 *tree.Tree) bool {
   go Walk(t1, ch1)
   go Walk(t2, ch2)
 
+  return areChannelsEqual(ch1, ch2)
+}
+
+func areChannelsEqual(ch1, ch2 chan int) bool {
   for {
     v1, ok1 := <-ch1
     v2, ok2 := <-ch2
@@ -40,6 +44,7 @@ func Same(t1, t2 *tree.Tree) bool {
       return true
     }
   }
+
 }
 
 func main() {
