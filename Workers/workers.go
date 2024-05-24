@@ -27,17 +27,17 @@ func main() {
   // In order to use our pool of workers we need to send
   // them work and collect their results. We make 2
   // channels for this.
-  const numJobs = 5
+  const numJobs = 25
   jobs := make(chan int, numJobs)
   results := make(chan int, numJobs)
 
-  // This starts up 3 workers, initially blocked
+  // This starts up 5 workers, initially blocked
   // because there are no jobs yet.
-  for w := 1; w <= 3; w++ {
+  for w := 1; w <= 5; w++ {
     go worker(w, jobs, results)
   }
 
-  // Here we send 5 `jobs` and then `close` that
+  // Here we send 25 `jobs` and then `close` that
   // channel to indicate that's all the work we have.
   for j := 1; j <= numJobs; j++ {
     jobs <- j
