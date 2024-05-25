@@ -33,7 +33,9 @@ func main() {
   // command (e.g. wrong path), and `*exec.ExitError`
   // if the command ran but exited with a non-zero return
   // code.
-  _, err = exec.Command("date", "-x").Output()
+  dateOut, err = exec.Command("date", "-x").CombinedOutput()
+  fmt.Println("> date -x")
+  fmt.Println(string(dateOut))
   if err != nil {
     switch e := err.(type) {
     case *exec.Error:
