@@ -4,3 +4,4 @@ go build subcommands.go
 ./subcommands foo -enable -name=joe a1 a2
 ./subcommands bar -level 8 a1
 ./subcommands bar -enable a1
+./subcommands foo -level 8
