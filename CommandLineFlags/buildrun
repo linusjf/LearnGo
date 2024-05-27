@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+go build .
+./commandlineflags -word=opt -numb=7 -fork -svar=flag
+./commandlineflags -word=opt
+./commandlineflags -word=opt a1 a2 a3
+./commandlineflags -word=opt a1 a2 a3 -numb=7
+./commandlineflags -h
+./commandlineflags -wat
