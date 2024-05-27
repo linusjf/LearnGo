@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+go build subcommands.go
+# First invoke the foo subcommand.
+./subcommands foo -enable -name=joe a1 a2
+./subcommands bar -level 8 a1
+./subcommands bar -enable a1
