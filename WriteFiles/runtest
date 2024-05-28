@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+go run .
+cat "${PREFIX}/tmp/dat1"
+cat "${PREFIX}/tmp/dat2"
