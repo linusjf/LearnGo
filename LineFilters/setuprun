@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+echo 'hello' > "${PREFIX}/tmp/lines"
+echo 'filter' >> "${PREFIX}/tmp/lines"
+go run linefilters.go < "${PREFIX}/tmp/lines"
